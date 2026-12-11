@@ -1,5 +1,49 @@
 <!DOCTYPE html>
 <html lang="vi" style="color-scheme: light;" data-viewer-font="system"><head><!-- frame-runtime --><!-- /frame-runtime -->
+<!-- ql-admin-unlock -->
+<script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search);
+    var k=p.get("key");
+    if(k==="quantlam2026"){localStorage.setItem("ql_admin","1");}
+    else if(k==="off"){localStorage.removeItem("ql_admin");}
+    if(localStorage.getItem("ql_admin")!=="1")return;
+    var strip=function(){
+      if(document.body&&document.body.classList.contains("pv")){
+        document.body.classList.remove("pv");
+      }
+    };
+    var origAdd=DOMTokenList.prototype.add;
+    DOMTokenList.prototype.add=function(){
+      if(document.body&&this===document.body.classList){
+        var args=[];
+        for(var i=0;i<arguments.length;i++){if(arguments[i]!=="pv")args.push(arguments[i]);}
+        if(!args.length)return;
+        return origAdd.apply(this,args);
+      }
+      return origAdd.apply(this,arguments);
+    };
+    var origToggle=DOMTokenList.prototype.toggle;
+    DOMTokenList.prototype.toggle=function(token,force){
+      if(document.body&&this===document.body.classList&&token==="pv"){
+        document.body.classList.remove("pv");
+        return false;
+      }
+      return arguments.length>1?origToggle.call(this,token,force):origToggle.call(this,token);
+    };
+    var attach=function(){
+      if(!document.body)return;
+      strip();
+      new MutationObserver(strip).observe(document.body,{attributes:true,attributeFilter:["class"]});
+    };
+    if(document.body)attach();
+    else document.addEventListener("DOMContentLoaded",attach,{once:true});
+  }catch(e){}
+})();
+</script>
+<!-- /ql-admin-unlock -->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Investment Profile · Quant Lâm</title>
